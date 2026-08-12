@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Ledger palette ---- */
+  --color-canvas: #eef2ec;
+  --color-canvas-soft: #f6f8f4;
+  --color-surface: #fdfdfb;
+  --color-ink: #12261f;
+  --color-ink-soft: #4c5f57;
+  --color-ink-faint: #8a988f;
+  --color-rule: #d7ddd2;
+  --color-rule-strong: #b9c4b4;
+
+  --color-forest: #1f4d3a;
+  --color-forest-deep: #14342689;
+  --color-forest-600: #1a4232;
+  --color-forest-700: #123324;
+
+  --color-gold: #c99a3a;
+  --color-gold-soft: #f0e2bd;
+  --color-gold-deep: #93711f;
+
+  --color-emerald: #2e7d5b;
+  --color-emerald-soft: #dcefe3;
+
+  --color-rust: #b5533c;
+  --color-rust-soft: #f5e0d8;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --shadow-card: 0 1px 2px rgba(18, 38, 31, 0.06), 0 8px 24px -12px rgba(18, 38, 31, 0.18);
+  --shadow-pop: 0 12px 32px -8px rgba(18, 38, 31, 0.28);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01" 1;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-forest-700);
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-rule-strong);
+    border-radius: 999px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Graph-paper texture, used only inside chart surfaces */
+  .graph-paper {
+    background-image:
+      linear-gradient(var(--color-rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+    background-color: var(--color-canvas-soft);
+  }
+
+  /* Torn / perforated bottom edge for receipt-stub stat cards */
+  .receipt-edge {
+    --bite: 14px;
+    -webkit-mask-image: radial-gradient(circle at var(--bite) bottom, transparent var(--bite), black calc(var(--bite) + 0.5px));
+    mask-image: radial-gradient(circle at var(--bite) bottom, transparent var(--bite), black calc(var(--bite) + 0.5px));
+    -webkit-mask-size: calc(var(--bite) * 2) calc(var(--bite) * 2);
+    mask-size: calc(var(--bite) * 2) calc(var(--bite) * 2);
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-position: bottom left;
+    mask-position: bottom left;
+  }
+
+  .barcode {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-ink) 0px,
+      var(--color-ink) 1px,
+      transparent 1px,
+      transparent 3px,
+      var(--color-ink) 3px,
+      var(--color-ink) 4px,
+      transparent 4px,
+      transparent 7px,
+      var(--color-ink) 7px,
+      var(--color-ink) 9px,
+      transparent 9px,
+      transparent 11px
+    );
+    opacity: 0.5;
+  }
+
+  .animate-in-up {
+    animation: in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes in-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-in-up,
+    .animate-slide-in {
+      animation: none;
+    }
+  }
+}
